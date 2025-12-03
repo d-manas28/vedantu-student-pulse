@@ -1,0 +1,406 @@
+{
+  "info": {
+    "name": "Student Pulse API",
+    "description": "Notification Feed Service Test Collection\nThis collection tests the notification system endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "vedantu-student-pulse"
+  },
+  "item": [
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Test 1: Create ClassReminder",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has msgid', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('msgid');",
+                  "    pm.collectionVariables.set('msgId', jsonData.msgid);",
+                  "});",
+                  "",
+                  "pm.test('Message is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.message).to.include('session');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"CLASS_REMINDER\",\n  \"studentId\": 1,\n  \"payload\": {\n    \"sessionId\": 101,\n    \"courseId\": 1,\n    \"courseName\": \"Advanced JavaScript\",\n    \"startTime\": \"2024-12-25T14:45:00Z\",\n    \"instructorName\": \"John Doe\",\n    \"sessionLink\": \"https://zoom.vedantu.com/meeting/class-101\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 2: Create TestAssessment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"TEST_ASSESSMENT\",\n  \"studentId\": 2,\n  \"payload\": {\n    \"testId\": 201,\n    \"courseId\": 1,\n    \"testName\": \"JavaScript Fundamentals Quiz\",\n    \"reportUrl\": \"https://vedantu.com/reports/test-201\",\n    \"completedAt\": \"2024-12-25T10:30:00Z\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 3: Create Remedial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"REMEDIAL\",\n  \"studentId\": 3,\n  \"payload\": {\n    \"testId\": 201,\n    \"courseId\": 1,\n    \"testName\": \"JavaScript Fundamentals Quiz\",\n    \"score\": 32,\n    \"maxScore\": 80,\n    \"videoUrl\": \"https://vedantu.com/videos/js-loops\",\n    \"videoTitle\": \"Advanced Loops in JavaScript\",\n    \"practiceTestUrl\": \"https://vedantu.com/practice/loops\",\n    \"tutorLink\": \"https://vedantu.com/book-session\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 4: Create MissedSession",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"MISSED_SESSION\",\n  \"studentId\": 1,\n  \"payload\": {\n    \"sessionId\": 105,\n    \"courseId\": 2,\n    \"courseName\": \"React Masterclass\",\n    \"instructorName\": \"Jane Smith\",\n    \"sessionDate\": \"2024-12-28T14:00:00Z\",\n    \"recordingUrl\": \"https://vedantu.com/recordings/react-2024-12-28\",\n    \"sessionDurationMinutes\": 90\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 5: Get Notification Feed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has notifications array', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('notifications');",
+                  "    pm.expect(jsonData.notifications).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications?studentid={{studentId}}&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "studentid",
+                  "value": "{{studentId}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 6: Get Single Notification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/{{msgId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "{{msgId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 7: Mark as Read",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Notification status is read', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal('read');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/{{msgId}}/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "{{msgId}}",
+                "read"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 8: Mark All as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/read-all?studentid={{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "read-all"
+              ],
+              "query": [
+                {
+                  "key": "studentid",
+                  "value": "{{studentId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 9: Get Notification Count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/count?studentid={{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "count"
+              ],
+              "query": [
+                {
+                  "key": "studentid",
+                  "value": "{{studentId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test 10: Delete Notification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Notification deleted successfully', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.message).to.include('deleted');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/{{msgId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "{{msgId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bulk Operations",
+      "item": [
+        {
+          "name": "Test 11: Bulk Create Notifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notifications\": [\n    {\n      \"category\": \"CLASS_REMINDER\",\n      \"studentId\": 1,\n      \"payload\": {\n        \"sessionId\": 102,\n        \"courseId\": 2,\n        \"courseName\": \"React Masterclass\",\n        \"startTime\": \"2024-12-26T15:00:00Z\",\n        \"instructorName\": \"Jane Smith\",\n        \"sessionLink\": \"https://zoom.vedantu.com/meeting/class-102\"\n      }\n    },\n    {\n      \"category\": \"CLASS_REMINDER\",\n      \"studentId\": 2,\n      \"payload\": {\n        \"sessionId\": 102,\n        \"courseId\": 2,\n        \"courseName\": \"React Masterclass\",\n        \"startTime\": \"2024-12-26T15:00:00Z\",\n        \"instructorName\": \"Jane Smith\",\n        \"sessionLink\": \"https://zoom.vedantu.com/meeting/class-102\"\n      }\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "bulk"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "msgId",
+      "value": "1"
+    }
+  ]
+}
